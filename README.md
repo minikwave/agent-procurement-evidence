@@ -34,3 +34,7 @@ This is an independent example. It does not depend on SoftAgent or SoftPay core.
 - Amount is always a string.
 - No signing or fund movement in this pattern.
 - SoftAgent / SoftPay remain optional adapters.
+
+## Related
+- [blockwave-modules](https://github.com/minikwave/blockwave-modules)
+- [verification-core](https://github.com/minikwave/verification-core)
