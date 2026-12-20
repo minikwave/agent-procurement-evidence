@@ -13,7 +13,7 @@ This is an independent example. It does not depend on SoftAgent or SoftPay core.
 ## Example structure
 ```json
 {
-  "claim": "The project has 3 independent data sources",
+  "claim": "Two providers report the same inventory count",
   "sources": [
     {
       "providerId": "source-a",
@@ -23,11 +23,19 @@ This is an independent example. It does not depend on SoftAgent or SoftPay core.
     {
       "providerId": "source-b",
       "responseId": "resp_456",
-      "receiptRef": "0x266847d9..."
+      "receiptRef": "rcpt_demo_b"
     }
   ]
 }
 ```
+
+## Run the synthetic example
+
+Use Node 22 with `node examples/simple-bundle.mjs` and `node --test validate.test.mjs`. No packages, accounts or network requests are needed.
+
+`validateBundle(bundle, {providers, responses, payments})` accepts three independent maps from trusted lookups. The provider registry defines beneficial ownership, expected payer, payee, asset, network and exact decimal price. Verify responses against the claim and payment records against the registry. A missing response after payment puts the case on hold. Check status on the same receipt before any further action.
+
+The synthetic maps demonstrate the interface. In production an operator must obtain these mappings independently. A claimant cannot establish ownership, successful payment or response validity by supplying its own maps.
 
 ## Principles
 - Public refs only.
